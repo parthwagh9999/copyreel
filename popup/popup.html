@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>CopyReel</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+        <div><h1>CopyReel</h1><span class="sub">Local Clipboard Stack</span></div>
+      </div>
+      <div class="row" style="gap:6px">
+        <label class="row" style="gap:4px;font-size:11px;color:var(--muted);cursor:pointer" title="Pause automatic capture">
+          <span>Pause</span>
+          <label class="switch" style="transform:scale(0.82)"><input type="checkbox" id="pauseToggle"><span class="slider"></span></label>
+        </label>
+        <button class="btn" id="mergeBtn" style="display:none;padding:5px 10px">Copy Merged</button>
+      </div>
+    </header>
+
+    <div class="row" style="gap:6px">
+      <button class="btn btn-primary" id="captureClipBtn" style="flex:1;padding:6px 10px" title="Read current OS clipboard into CopyReel">📋 Capture Clipboard</button>
+      <button class="btn" id="addClipToggleBtn" style="padding:6px 10px">+ Add Clip</button>
+    </div>
+
+    <section class="card col" id="addClipCard" style="display:none;padding:10px">
+      <textarea class="input" id="manualClipInp" rows="3" placeholder="Paste or type a clip..." style="resize:vertical"></textarea>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="cancelManualBtn" style="padding:4px 10px">Cancel</button>
+        <button class="btn btn-primary" id="saveManualBtn" style="padding:4px 12px">Save Clip</button>
+      </div>
+    </section>
+
+    <div class="row" style="gap:6px">
+      <input class="input" id="searchInp" placeholder="Search clipboard history...">
+      <button class="btn btn-ghost" id="resetFilterBtn" style="padding:6px 8px;font-size:11px;white-space:nowrap">Reset</button>
+    </div>
+
+    <div class="segmented" id="fGroup">
+      <button class="seg-btn active" data-f="all">All</button>
+      <button class="seg-btn" data-f="pinned">Pinned</button>
+      <button class="seg-btn" data-f="url">Links</button>
+      <button class="seg-btn" data-f="color">Colors</button>
+      <button class="seg-btn" data-f="code">Code</button>
+      <button class="seg-btn" data-f="email">Email</button>
+    </div>
+
+    <div class="list" id="clipList" style="max-height:240px"></div>
+
+    <footer class="footer" style="flex-wrap:wrap;gap:6px">
+      <span id="statusMeta" class="tabular">0 clips</span>
+      <div class="row-wrap" style="gap:3px">
+        <button class="btn btn-ghost" id="importJsonBtn" style="padding:4px 6px;font-size:11px">Import</button>
+        <input type="file" id="importFileInp" accept=".json,application/json" style="display:none">
+        <button class="btn btn-ghost" id="exportJsonBtn" style="padding:4px 6px;font-size:11px">Export</button>
+        <button class="btn btn-ghost" id="unpinAllBtn" style="padding:4px 6px;font-size:11px">Unpin All</button>
+        <button class="btn btn-ghost" id="clearBtn" style="padding:4px 6px;font-size:11px">Clear Unpinned</button>
+        <button class="btn btn-ghost" id="clearAllBtn" style="padding:4px 6px;font-size:11px">Clear All</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="cr-modal" id="previewModal">
+    <div class="cr-modal-card">
+      <div class="row">
+        <strong style="font-size:13.5px" id="pvType">Clip Preview</strong>
+        <button class="btn btn-ghost" id="closePvBtn" style="padding:2px 8px">✕</button>
+      </div>
+      <div id="pvMeta" style="font-size:11px;color:var(--muted)"></div>
+      <pre id="pvBody" class="cr-pv-body"></pre>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="pvSourceBtn" style="display:none">Open Source</button>
+        <button class="btn btn-primary" id="pvCopyBtn">Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
