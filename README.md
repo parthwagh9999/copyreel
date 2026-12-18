@@ -6,6 +6,16 @@
 
 ![CopyReel Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Clipboard Vault | 2. Color & URL Badges |
+| :---: | :---: |
+| ![1. Clipboard Vault](docs/01-overview.png)<br>_Auto-captures copies locally across websites cleanly._ | ![2. Color & URL Badges](docs/02-action.png)<br>_Recognizes #HEX color swatches, URLs, code snippets, and emails._ |
+
+| 3. Category & Pin Filters | 4. 1-Click Copy & Reset |
+| :---: | :---: |
+| ![3. Category & Pin Filters](docs/03-controls.png)<br>_Filter clipboard history instantly by Pins, URLs, Colors, or Code._ | ![4. 1-Click Copy & Reset](docs/04-result.png)<br>_Paste-ready clips with Unpin All and Clear History actions._ |
+
 ## Overview
 Searchable local clipboard history with live color swatches, pinning, and merge copy. Built using `Toolbar Action Popup, Content Script Page Integration, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -58,6 +68,10 @@ content/
   copy_capture.js
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
